@@ -12,11 +12,11 @@ export default function RaceList() {
 
   useEffect(() => {
     const loadRaces = async () => {
-      // Debug-enabled fetch
+   
       const data = await fetchDebug<Race[]>("getRaces", {}, true)
 
       if (data) {
-        console.log("[RaceList] Loaded races:", data) // extra debug
+        console.log("[RaceList] Loaded races:", data) 
         setRaces(data)
       }
     }
