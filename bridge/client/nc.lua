@@ -1,21 +1,20 @@
--- Client loogika paik
+local config = lib.require('config')
 
-local PData, PName, Races, Core, Framework
+local PData, PName, Races, Core
 
+-- Lahendus on enamjaolt selline võib muutuda !
 
 CreateThread(function()
-    --Võiks olla teine loogika LIB osas et nt LIB script tuvastab ja lahendab baasi tuuma ise :) 
-    if GetResourceState(Config.CoreType) == 'starting' or GetResourceState(Config.CoreType) == 'started' then
-        Framework = "NC"
+    Core = LIB.GetCoreType()
+
+    if Core == 'ncfw' then
+        AddEventHandler('nc:playerLoaded', function(xPlayer)
+            PData = xPlayer
+        end)
     end
 end)
 
-
 AddEventHandler('onResourceStart', function(resourceName)
-
-  Core = LIB.FrameCore()  --annab muuta
-end)
-
-AddEventHandler('nc:playerLoaded', function (xPlayer)
-    PData = xPlayer -- mängija andmed
+    if resourceName ~= GetCurrentResourceName() then return end
+    Core = LIB.GetCoreType()
 end)
